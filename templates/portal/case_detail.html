@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1>{{ case.title }}</h1>
+    <p class="text-muted">Last updated {{ case.last_updated|date:'M d, Y H:i' }}</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+</div>
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5">Case overview</h2>
+        <p>{{ case.description }}</p>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Progress</span>
+            <strong>{{ case.progress }}%</strong>
+          </div>
+          <div class="progress"><div class="progress-bar bg-warning" style="width: {{ case.progress }}%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5">Timeline</h2>
+        {% for event in case.timeline.all %}
+          <div class="mb-3">
+            <strong>{{ event.milestone }}</strong>
+            <p class="mb-1 text-muted">{{ event.date|date:'M d, Y' }}</p>
+            <p>{{ event.description }}</p>
+          </div>
+        {% empty %}
+          <p class="text-muted">No timeline items have been added yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5">Latest messages</h2>
+        {% for note in case.messages.all %}
+          <div class="mb-3">
+            <p class="mb-1">{{ note.message|truncatechars:120 }}</p>
+            <p class="small text-muted">From {{ note.sender.get_full_name|default:note.sender.username }} on {{ note.created_at|date:'M d, Y H:i' }}</p>
+          </div>
+        {% empty %}
+          <p class="text-muted">No messages are available yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Secure documents</h2>
+        {% if case.documents.all %}
+          {% for document in case.documents.all %}
+            <div class="mb-3">
+              <p class="mb-1">{{ document.title }}</p>
+              <p class="small text-muted">Uploaded {{ document.uploaded_at|date:'M d, Y' }}</p>
+              {% if document.expires_at %}
+                <p class="small text-danger">Expires {{ document.expires_at|date:'M d, Y H:i' }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <p class="small text-muted">Ask your attorney for the secure download token if needed.</p>
+        {% else %}
+          <p class="text-muted">No documents have been uploaded to this case yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

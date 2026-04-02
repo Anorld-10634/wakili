@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  --brand-navy: #0d2d70;
+  --brand-gold: #d4af37;
+  --surface: #ffffff;
+  --body-bg: #f4f6fb;
+  --text-dark: #0f1c3a;
+  --text-muted: #59607d;
+  --border-soft: rgba(13,45,112,0.12);
+  --shadow-soft: 0 24px 60px rgba(13,45,112,0.08);
+  --bs-body-font-family: 'Lato', sans-serif;
+  --bs-heading-font-family: 'Merriweather', serif;
+  --bs-primary: var(--brand-navy);
+  --bs-warning: var(--brand-gold);
+  --bs-dark: #081b44;
+  --bs-light: #f8f9fa;
+  --bs-body-bg: var(--body-bg);
+  --bs-body-color: var(--text-dark);
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--body-bg);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Merriweather', serif;
+  color: var(--brand-navy);
+}
+
+.navbar {
+  background: var(--brand-navy) !important;
+}
+
+.navbar-brand {
+  letter-spacing: 0.08em;
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255,255,255,0.88) !important;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--brand-gold) !important;
+}
+
+.hero-box {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+}
+
+.btn-warning {
+  background-color: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: var(--text-dark);
+}
+
+.btn-outline-light {
+  color: var(--brand-navy) !important;
+  background-color: transparent !important;
+  border-color: var(--brand-navy) !important;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(13,45,112,0.08) !important;
+  color: var(--brand-navy) !important;
+}
+
+.card {
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgba(13,45,112,0.06);
+}
+
+.card-body h3,
+.card-body h5,
+.card-body p {
+  color: var(--text-dark);
+}
+
+footer {
+  background: var(--brand-navy);
+  border-top: 4px solid var(--brand-gold);
+}
+
+footer a {
+  color: #ffffff !important;
+}
+
+a {
+  color: var(--brand-navy);
+}
+
+a:hover {
+  color: var(--brand-gold);
+}
+
+section h2 {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.5rem;
+  height: 3px;
+  background: var(--brand-gold);
+}
+
+.lead {
+  color: var(--text-muted);
+}
+

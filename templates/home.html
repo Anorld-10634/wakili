@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row align-items-center mb-5">
+  <div class="col-lg-6">
+    <h1 class="display-5 text-primary">LEE ADVOCATE & Co CAMPANY</h1>
+    <p class="lead">We combine legal authority with modern compliance for secure, client-centered case management.</p>
+    {% if content %}
+      <p>{{ content.body }}</p>
+    {% endif %}
+    <div class="d-flex gap-3 mt-4">
+      <a href="/contact/" class="btn btn-warning btn-lg text-dark">Request Legal Support</a>
+      <a href="https://wa.me/254759532886" class="btn btn-outline-light btn-lg">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="col-lg-6 text-center">
+    <div class="hero-box p-5 rounded-4 shadow-sm bg-white">
+      <h2>Secure client portal</h2>
+      <p>Track case milestones, download reports, and receive attorney updates in one protected workspace.</p>
+      <a class="btn btn-primary" href="/portal/login/">Client Login</a>
+    </div>
+  </div>
+</div>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Practice Areas</h2>
+    <a href="/services/" class="text-decoration-none">Explore all services →</a>
+  </div>
+  <div class="row gy-4">
+    {% for service in services %}
+      <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h5">{{ service.title }}</h3>
+            <p>{{ service.description|truncatechars:170 }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No services are configured yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2>Meet the attorneys</h2>
+  <div class="row gy-4 mt-3">
+    {% for attorney in attorneys %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          {% if attorney.photo %}
+            <img src="{{ attorney.photo.url }}" class="card-img-top" alt="{{ attorney.name }}" />
+          {% endif %}
+          <div class="card-body">
+            <h3 class="h5">{{ attorney.name }}</h3>
+            <p class="text-muted">{{ attorney.position }}</p>
+            <p>{{ attorney.biography|truncatechars:130 }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No attorney profiles are configured yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

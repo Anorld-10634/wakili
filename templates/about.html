@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-5">
+  <h1>About Us</h1>
+  {% if content %}
+    <p class="lead">{{ content.body }}</p>
+  {% endif %}
+</div>
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="bg-white rounded-4 shadow-sm p-5 mb-4">
+      <h2>Our mission</h2>
+      <p>LEE ADVOCATE & Co CAMPANY provides secure, compliant legal services supported by a modern digital experience and strict data protection practices.</p>
+      <ul>
+        <li>Authority-driven legal counsel</li>
+        <li>Clear client communication</li>
+        <li>Confidential document delivery</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="bg-primary text-white rounded-4 p-4 shadow-sm">
+      <h3>Contact</h3>
+      <p>+254 759 532 886</p>
+      <p>anorldmwamuye@gmail.com</p>
+      <a class="btn btn-warning text-dark" href="https://wa.me/254759532886">WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+<section class="mt-5">
+  <h2>Attorney Profiles</h2>
+  <div class="row gy-4 mt-3">
+    {% for attorney in attorneys %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          {% if attorney.photo %}
+            <img src="{{ attorney.photo.url }}" class="card-img-top" alt="{{ attorney.name }}" />
+          {% endif %}
+          <div class="card-body">
+            <h3 class="h5">{{ attorney.name }}</h3>
+            <p class="text-muted">{{ attorney.position }}</p>
+            <p>{{ attorney.biography|truncatechars:150 }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No attorney profiles are configured yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

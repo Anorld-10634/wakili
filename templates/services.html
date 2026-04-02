@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-5">
+  <h1>Services</h1>
+  {% if content %}
+    <p class="lead">{{ content.body }}</p>
+  {% endif %}
+</div>
+<div class="row gy-4">
+  {% for service in services %}
+    <div class="col-md-6">
+      <article class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5">{{ service.title }}</h2>
+          <p>{{ service.description }}</p>
+        </div>
+      </article>
+    </div>
+  {% empty %}
+    <p>No services are available yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
